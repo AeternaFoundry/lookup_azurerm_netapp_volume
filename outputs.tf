@@ -10,6 +10,10 @@ output "netapp_volume_lookup_account_name" {
   description = "Map of account_name values across all netapp_volume_lookup, keyed the same as var.netapp_volume_lookup"
   value       = { for k, v in data.azurerm_netapp_volume.netapp_volume_lookup : k => v.account_name if v.account_name != null && length(v.account_name) > 0 }
 }
+output "netapp_volume_lookup_breakthrough_mode_enabled" {
+  description = "Map of breakthrough_mode_enabled values across all netapp_volume_lookup, keyed the same as var.netapp_volume_lookup"
+  value       = { for k, v in data.azurerm_netapp_volume.netapp_volume_lookup : k => v.breakthrough_mode_enabled if v.breakthrough_mode_enabled != null }
+}
 output "netapp_volume_lookup_data_protection_advanced_ransomware" {
   description = "Map of data_protection_advanced_ransomware values across all netapp_volume_lookup, keyed the same as var.netapp_volume_lookup"
   value       = { for k, v in data.azurerm_netapp_volume.netapp_volume_lookup : k => v.data_protection_advanced_ransomware if v.data_protection_advanced_ransomware != null && length(v.data_protection_advanced_ransomware) > 0 }

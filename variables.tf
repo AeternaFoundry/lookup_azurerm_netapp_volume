@@ -8,6 +8,8 @@ Required:
     - resource_group_name
 Optional:
     - security_style
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -16,6 +18,9 @@ EOT
     pool_name           = string
     resource_group_name = string
     security_style      = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
